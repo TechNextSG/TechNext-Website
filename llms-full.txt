@@ -1,6 +1,6 @@
 # TechNext — full reference
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 > TechNext Pte. Ltd. (UEN 202699888G) is an Odoo Ready Partner headquartered in Singapore, with its main development and consulting hub in Taguig City, Metro Manila. It is a BIR compliance and integration partner: it connects Odoo to the system a business already runs (accounting software, POS or in-house), starting with accounting, gives a written quote first, sets it up for BIR requirements (Odoo set up for the client's own BIR Computerized Accounting System (CAS) or CBA application, with sample printouts, 2307, SLSP, SAWT and QAP; e-invoicing planned separately) and for Singapore GST and InvoiceNow (with the client's chosen Access Point), and implements the full Odoo business suite when a business is ready. No accounting software is BIR-accredited, and the BIR has accredited no e-invoicing service provider (BIR advisory, 14 Sep 2026). It is not affiliated with, accredited by or acting for the BIR or any government agency, and it does not file or register on a client's behalf. 142 projects delivered; 90+ enterprise clients in 25+ countries.
 
@@ -41,7 +41,7 @@ Last updated: 2026-11-28
 - https://technext.asia/blog/expanded-withholding-tax-atc-codes-odoo — ATC Codes List 2026: WC158, WC640, WI010 and EWT Rates: BIR ATC codes and EWT rates in one table: WC158 and WC160 for top withholding agents, WC640 for government purchases and WI010 professional fees.
 - https://technext.asia/blog/how-an-odoo-implementation-works — How a BIR CAS Set-up Works, Step by Step: How TechNext runs a set-up: discovery, configuration and data migration on staging, training, integration, go-live and support, step by step.
 - https://technext.asia/blog/invoicenow-singapore-gst-timeline — GST InvoiceNow Implementation Dates: Who Must Comply When: GST InvoiceNow implementation dates in Singapore: from 1 Nov 2025 for new voluntary registrants, then existing businesses in phases to 1 Apr 2031.
-- https://technext.asia/blog/odoo-20-singapore-philippines-vietnam — 2026 Tax Localisation: Singapore, Philippines, Vietnam: The 2026 localisation changes for Singapore (GST, IRAS, SFRS), the Philippines (BIR 2306/2307, payroll) and Vietnam (Circular 99, 01/GTGT, SInvoice).
+- https://technext.asia/blog/odoo-20-singapore-philippines-vietnam — 2026 Tax Changes: Singapore, Philippines, Vietnam: The 2026 localisation changes for Singapore (GST, IRAS, SFRS), the Philippines (BIR 2306/2307, payroll) and Vietnam (Circular 99, 01/GTGT, SInvoice).
 - https://technext.asia/blog/odoo-20-upgrade-checklist — Version 20 Upgrade Checklist: What to Test First: Planning the version 20 upgrade from 19? A plain checklist from TechNext: how upgrades work per hosting type, what to test first and how to go live.
 - https://technext.asia/blog/odoo-20-whats-new — Version 20 Release Notes: What's New, in Plain Language: The version 20 release notes on one page: AI agents, MCP, offline mode, Field Service in Planning and pricing changes, plus an upgrade checklist.
 - https://technext.asia/blog/odoo-experience-2026-takeaways — Brussels 2026 Conference: Five Takeaways: Five takeaways from the 2026 Brussels conference: growth, AI agents and MCP, new pricing, a Philippine subsidiary, and what to plan for version 20.
