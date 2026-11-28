@@ -1035,13 +1035,38 @@ document.addEventListener('click', function (e) {
             box.hidden = true;
             status.scrollIntoView({ block: 'center', behavior: 'smooth' });   // the card just got much shorter
             if (sent) Array.prototype.forEach.call(sent.querySelectorAll(':scope > h3, :scope > p'), function (n) { n.hidden = true; });
-            fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({ _book: lead.lead, _sig: lead.f, date_time: d.date_time, staff_user_id: d.staff_user_id, tz: d.tz,
-                need: d.need, software: d.software, page: location.href }) })
-              .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }, function () { return { ok: false, j: {} }; }); },
-                    function () { return { ok: false, j: {} }; })
+            /* 28 Nov 2026 (owner "Yes, fix it", funnel audit): a booking once saved in Odoo while this page stayed on
+               "Booking your meeting" for good - the request never answered and fetch has no time limit. Now each try
+               gives up after 20 s, waits 5 s and tries once more (safe: book_slot hands back the booking this lead
+               already made for this time), and if that also stays silent the visitor gets a calm "we have your time"
+               message instead of an endless spinner. */
+            var body = JSON.stringify({ _book: lead.lead, _sig: lead.f, date_time: d.date_time, staff_user_id: d.staff_user_id, tz: d.tz,
+              need: d.need, software: d.software, page: location.href });
+            var post = function (ms) {
+              var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+              var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms) : 0;
+              return fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: body, signal: ctl ? ctl.signal : undefined })
+                .then(function (r) { clearTimeout(timer); return r.json().then(function (j) { return { ok: r.ok && j.ok, j: j }; }, function () { return { ok: false, j: {} }; }); },
+                      function (e) { clearTimeout(timer); return { ok: false, j: {}, late: !!(e && e.name === 'AbortError') }; });
+            };
+            var slow = setTimeout(function () {
+              var k = status.querySelector('.lp-book-k'); if (busy && k) k.textContent = 'Still booking, a few more seconds';
+            }, 10000);
+            post(20000)
               .then(function (res) {
-                busy = false;
+                if (!res.late) return res;
+                return new Promise(function (ok) { setTimeout(ok, 5000); }).then(function () { return post(20000); });
+              })
+              .then(function (res) {
+                busy = false; clearTimeout(slow);
+                if (res.late) {   // no answer twice: the time may well be booked, so never say it failed
+                  status.className = 'lp-book-status is-done';
+                  status.innerHTML = '<p class="lp-book-k">Almost done</p><strong>' + esc(d.label) + '</strong>' +
+                    '<p>We have your details and the time you picked. Your booking email should arrive in a few minutes. If it does not, our team will call you today to confirm the time.</p>';
+                  if (typeof window.gtag === 'function') window.gtag('event', 'booking_timeout', { via: 'lander_direct' });
+                  return;
+                }
                 if (res.ok) {
                   status.className = 'lp-book-status is-done';
                   status.innerHTML = '<p class="lp-book-k">You are booked</p><strong>' + esc(d.label) + '</strong>' +
