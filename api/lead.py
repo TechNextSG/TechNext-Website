@@ -14,6 +14,7 @@ hello@technext.asia (LEAD_EMAILS) as an internal note with the summary. 28 Nov 2
 logged; hello@ gets ONE email per successful booking (book_slot). Likely spam is tagged "Possible spam",
 never dropped. The Odoo API key lives only in the Vercel env var ODOO_API_KEY, never in this public repo.
 """
+import calendar
 import hashlib
 import hmac
 import html
@@ -707,10 +708,10 @@ CAPI_PIXEL = os.environ.get("META_PIXEL_ID", "1959782781295555")
 CAPI_TOKEN = os.environ.get("META_CAPI_TOKEN", "")
 
 
-def capi_lead(p, email, phone, ip, ua):
+def capi_lead(p, email, phone, ip, ua, test_code=""):
     eid = clean(p.get("_eid", ""), 80)
     if not (CAPI_TOKEN and eid):
-        return
+        return False
     sha = lambda v: hashlib.sha256(v.strip().lower().encode()).hexdigest()
     user = {"client_ip_address": ip[:64], "client_user_agent": ua[:400]}
     fbc = clean(p.get("_fbc", ""), 300)
@@ -727,11 +728,57 @@ def capi_lead(p, email, phone, ip, ua):
     event = {"event_name": "Lead", "event_time": int(time.time()), "event_id": eid, "action_source": "website",
              "event_source_url": clean(p.get("page", ""), 600), "user_data": user,
              "custom_data": {"content_name": clean(p.get("source", ""), 80)}}
-    body = urllib.parse.urlencode({"data": json.dumps([event]), "access_token": CAPI_TOKEN}).encode()
+    form = {"data": json.dumps([event]), "access_token": CAPI_TOKEN}
+    if test_code:                                          # shows in Events Manager > Test events only, never counted
+        form["test_event_code"] = test_code
+    body = urllib.parse.urlencode(form).encode()
     try:
         urllib.request.urlopen(f"https://graph.facebook.com/v21.0/{CAPI_PIXEL}/events", data=body, timeout=4).read()
+        return True
     except Exception as e:                                 # measurement only: never blocks the lead
         print("capi failed:", repr(e)[:300])
+        return False
+
+
+# 29 Nov 2026 owner "Fix 233 tracking": Ad 233 sends people to the Odoo booking page (technext.odoo.com/book/...).
+# A booking there never reached Meta as a Lead (no pixel on Odoo's appointment pages), so Meta counted 2 leads for
+# 5 real bookings (22-29 Nov) and starved the ad. A script in Odoo's website head code (meta-booking-lead) posts the
+# booking's confirmation token from /calendar/view/<token>?state=new; this checks the booking in Odoo and sends one
+# server Lead (event_id odoo-booking-<event id>, so a repeat counts once). Lander bookings (filed by the API user)
+# already sent their Lead at the form step and are skipped. No consent banner on Odoo, so like capi_lead without
+# consent: only the ad click id (fbc from the fbclid the ad adds) + IP/UA, never email or phone.
+API_UID = int(os.environ.get("ODOO_API_UID", "14"))
+BOOKING_LEADS = {}   # event id -> sent, this warm instance
+
+
+def odoo_booking_lead(token, p, ip, ua):
+    test = clean(p.get("_test", ""), 30)
+    test = test if re.match(r"TEST\w{2,25}$", test) else ""
+    if not (CAPI_TOKEN and KEY):
+        return "off"
+    if not re.match(r"[\w-]{20,80}$", token):
+        return "token"
+    ev = rpc("calendar.event", "search_read", domain=[["access_token", "=", token], ["appointment_type_id", "!=", False]],
+             fields=["id", "create_date", "create_uid"], limit=1)
+    if not ev:
+        return "none"
+    ev = ev[0]
+    created = calendar.timegm(time.strptime(ev["create_date"][:19], "%Y-%m-%d %H:%M:%S"))
+    if not test:
+        if (ev.get("create_uid") or [0])[0] == API_UID:
+            return "lander"                                # its Lead went at the lander form step
+        if time.time() - created > 7200:
+            return "old"                                   # a link opened again later, not a new booking
+        if ev["id"] in BOOKING_LEADS:
+            return "sent"
+    page = urllib.parse.urlsplit(clean(p.get("page", ""), 600))
+    page = f"{ODOO}{page.path}" if page.netloc == HOST and page.path.startswith(("/appointment", "/book")) else f"{ODOO}/appointment"
+    ok = capi_lead({"_eid": f"odoo-booking-{ev['id']}", "_fbc": p.get("_fbc", ""), "page": page,
+                    "source": "Odoo booking page"}, "", "", ip, ua, test)
+    if ok and not test:
+        BOOKING_LEADS[ev["id"]] = True
+    print("odoo booking lead:", ev["id"], "sent" if ok else "failed", "fbc" if p.get("_fbc") else "no fbc", "TEST" if test else "")
+    return "sent" if ok else "failed"
 
 
 # CAPTCHA (31 Oct 2026, owner): every site form asks for a typed code after it is filled in (site.js captchaStep).
@@ -1119,6 +1166,16 @@ class handler(BaseHTTPRequestHandler):
                 return self._send(409 if err == "taken" else 400, {"ok": False, "error": err})
             return self._send(200, {"ok": True, "event": got["event"],
                                     "view": f"{ODOO}/calendar/view/{got['token']}?partner_id={got['partner']}"})
+        if p.get("_odoo_booked"):                          # Odoo booking page confirmation (odoo_booking_lead above)
+            if self.headers.get("Origin", "") not in CORS_ORIGINS:
+                return self._send(403, {"ok": False, "error": "origin"})
+            bip = (self.headers.get("X-Forwarded-For") or self.client_address[0] or "").split(",")[0].strip()
+            try:
+                why = odoo_booking_lead(str(p["_odoo_booked"]), p, bip, self.headers.get("User-Agent", ""))
+            except Exception as e:
+                print("odoo booking lead failed:", repr(e)[:300])
+                why = "error"
+            return self._send(200, {"ok": True, "lead": why})
         tag = form_tag(str(p.get("source", "")), str(p.get("page", "")))
         # owner rule (3 Nov 2026): email AND mobile number are the priority - every form needs both, typed right
         bad = contact_problem(p, lenient=tag in NO_CAPTCHA_FORMS)
