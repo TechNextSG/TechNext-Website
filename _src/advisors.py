@@ -42,7 +42,7 @@ ADVISORS = [
      ]},
     {"name": "Neil Matan", "role": "BIR Compliance Expert", "bir_rank": 1,   # 28 Nov 2026 owner (Sky): was "Senior Functional Lead"
        # owner 8 Nov 2026: RJ off the site; Neil + Jeric are the experts
-     "bir": ["Local tax set-up in business system roll-outs", "Multi-tax, multi-entity reporting", "Built an HR and payroll system with statutory rules", "Built and rolled out a point-of-sale (POS) system"], "office": "ph", "photo": "astroneil-matan.webp", "email": "astroneil@technext.asia",
+     "bir": ["Local tax set-up in business system roll-outs", "Multi-tax, multi-entity reporting", "Built an HR and payroll system with statutory rules", "Built and rolled out a point-of-sale (POS) system"], "office": "ph", "photo": "astroneil-matan-1200.webp", "email": "astroneil@technext.asia",
      "summary": "Neil has moved 80+ companies onto new business systems over 24 years, from discovery to go-live.",
      "bio": "Neil has spent 24 years moving companies onto new business systems, more than 80 of them. Neil sits down with your finance and operations teams, maps how the work really happens, and turns it into a set-up that fits, from data migration to local tax and multi-currency. Ask Neil about moving off another ERP without losing your history.",
      # Profile page only (owner 30 Oct: "make it detailed"). From the résumé: no employer or client names, no personal data.
@@ -136,7 +136,7 @@ ADVISORS = [
      ],
      "creds": ["BS Business Administration, Dean's Lister"]},
     {"name": "Jeric Bulayungan", "role": "Business Development", "bir_rank": 2,
-     "bir": ["Accounting, payroll and POS systems for Philippine businesses (sales)"], "office": "ph", "photo": "jeric-bulayungan.webp", "email": "jeric@technext.asia",   # 22 Oct 2026: sales experience only, not BIR filing skills
+     "bir": ["Accounting, payroll and POS systems for Philippine businesses (sales)"], "office": "ph", "photo": "jeric-bulayungan-1200.webp", "email": "jeric@technext.asia",   # 22 Oct 2026: sales experience only, not BIR filing skills
      "summary": "Jeric has helped Philippine businesses choose their software since 2016.",
      "bio": "Jeric has helped Philippine businesses choose their business software since 2016, from SAP and QuickBooks to point-of-sale systems. Jeric is often your first conversation with TechNext: listening to how your business runs today, then bringing in the right people from the team.",
      "stats": [("8+", "years in B2B software sales"), ("10+", "systems sold before Odoo"), ("4", "years leading a sales team")],   # CV: sales roles 03/2016 on; team lead 2016-2020
