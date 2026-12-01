@@ -57,11 +57,11 @@ BTN_EINV = "Get my e-invoicing plan"
 
 # The two experts (owner 8 Nov 2026: Neil + Jeric). On the landers both are BIR Compliance Experts; no sales or Odoo wording.
 EXPERTS = [
-    dict(name="Neil Matan", photo="astroneil-matan.webp",
+    dict(name="Neil Matan", photo="astroneil-matan-1200.webp",
          sum="Neil has set up finance and tax systems for 80+ companies over 24 years, from the first workshop to go live, "
              "including local tax and multi entity reporting.",
          stats=[("24+", "years setting up finance systems"), ("80+", "companies set up"), ("10", "years on the system we set up")]),
-    dict(name="Jeric Bulayungan", photo="jeric-bulayungan.webp",
+    dict(name="Jeric Bulayungan", photo="jeric-bulayungan-1200.webp",
          sum="Jeric has helped Philippine businesses choose and plan their accounting, payroll and point of sale systems "
              "since 2016. Your Blueprint meeting often starts with Jeric.",
          stats=[("2016", "helping PH businesses since"), ("8+", "years in business systems"), ("2", "experts in Taguig City")]),
