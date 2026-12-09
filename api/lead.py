@@ -513,7 +513,8 @@ def book_slot(lead, p):
     if staff not in t["staff_user_ids"]:
         return None, "slot"
     now = datetime.utcnow()
-    if start.minute % 15 or not (now + timedelta(hours=t["min_schedule_hours"] or 0) <= start
+    # 9 Dec 2026: Odoo offers a time every 30 minutes, so only :00 and :30 are real times
+    if start.minute % 30 or not (now + timedelta(hours=t["min_schedule_hours"] or 0) <= start
                                  <= now + timedelta(days=t["max_schedule_days"] or 15)):
         return None, "slot"
     stop = start + timedelta(hours=t["appointment_duration"] or 0.25)
@@ -539,11 +540,15 @@ def book_slot(lead, p):
     if old:
         BOOKED[lead] = {"event": old[0]["id"], "token": old[0]["access_token"], "partner": old[0]["appointment_booker_id"][0]}
         return BOOKED[lead], None
-    # the time is still free of the staff member's OWN meetings (synced from Google, lunch, focus time). Other
-    # bookings of this type never close a time (owner 27 Nov 2026: "always availability, don't close the booking
-    # even if a person books the same time"); Odoo matches it with manage_capacity on appointment type 2.
+    # the time is still free of the staff member's OWN meetings (synced from Google, lunch, focus time).
     if rpc("calendar.event", "search_count", domain=[["partner_ids", "in", [staff_partner]], ["show_as", "=", "busy"],
                                                      ["appointment_type_id", "!=", BOOK_TYPE],
+                                                     ["start", "<", stop.strftime(fmt)], ["stop", ">", start.strftime(fmt)]]):
+        return None, "taken"
+    # 9 Dec 2026 (owner): ONE person per time. Any live booking of this type with this staff member at an overlapping
+    # time closes it (replaces the 27 Nov "never close a time" rule). Odoo's own page matches it with user_capacity 1
+    # on appointment type 2. Our bookings are saved "free" (automation 19), so show_as is not checked here.
+    if rpc("calendar.event", "search_count", domain=[["appointment_type_id", "=", BOOK_TYPE], ["partner_ids", "in", [staff_partner]],
                                                      ["start", "<", stop.strftime(fmt)], ["stop", ">", start.strftime(fmt)]]):
         return None, "taken"
     found = rpc("res.partner", "search", domain=[["email", "=ilike", email]], order="id desc", limit=1)
