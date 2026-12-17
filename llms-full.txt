@@ -1,6 +1,6 @@
 # TechNext — full reference
 
-Last updated: 2026-12-15
+Last updated: 2026-12-17
 
 > TechNext Pte. Ltd. (UEN 202699888G) is an Odoo Ready Partner headquartered in Singapore, with its main development and consulting hub in Taguig City, Metro Manila. It is a BIR compliance and integration partner: it connects Odoo to the system a business already runs (accounting software, POS or in-house), starting with accounting, gives a written quote first, sets it up for BIR requirements (Odoo set up for the client's own BIR Computerized Accounting System (CAS) or CBA application, with sample printouts, 2307, SLSP, SAWT and QAP; e-invoicing planned separately) and for Singapore GST and InvoiceNow (with the client's chosen Access Point), and implements the full Odoo business suite when a business is ready. No accounting software is BIR-accredited, and the BIR has accredited no e-invoicing service provider (BIR advisory, 14 Sep 2026). It is not affiliated with, accredited by or acting for the BIR or any government agency, and it does not file or register on a client's behalf. 142 projects delivered; 90+ enterprise clients in 25+ countries.
 
@@ -18,7 +18,6 @@ Last updated: 2026-12-15
 ## Pages
 
 - https://technext.asia/ — TechNext | BIR CAS and E-Invoicing Set-Up for Accountants: Automate your clients' BIR compliance and keep their current software. Matched CAS journals, 2307s and SLSP DAT files from the data they already have.
-- https://technext.asia/bir-adviser-call — BIR CAS Setup. Keep Your Software.: BIR CAS or CBA setup beside your current software. Process flow, sample invoices and books prepared with you in a 15 minute meeting.
 - https://technext.asia/bir-cas — BIR CAS Philippines: 5 Days* CAS System Set-Up: BIR CAS set-up in the Philippines for accountants: connect your current POS or accounting software and generate matched CAS journals, 2307s and SLSP DAT files.
 - https://technext.asia/bir-e-invoicing — BIR E-Invoicing: Prepare Now, Not in December: BIR e-invoicing (EIS) set-up before 31 Dec 2026: sequenced branch series, locked invoices and transmission, connected to your current system by our Taguig team.
 - https://technext.asia/blog — BIR CAS Guides: E-invoicing, 2307, SLSP, 2550Q: Plain guides to BIR CAS, e-invoicing, 2307, SLSP and 2550Q from TechNext's BIR Compliance Experts, for Philippine SMEs and their accountants.
@@ -116,36 +115,6 @@ Last updated: 2026-12-15
 - https://technext.asia/solutions/odoo-erp — Business System Philippines: Start With BIR CAS Today: For SMEs in the Philippines. Start with Accounting and your BIR CAS set-up today, add apps later. 142 projects delivered, written quote.
 
 ## Questions and answers
-
-### Do we have to change our accounting software?
-
-No. Your current software stays, and we connect to it.
-
-Source: https://technext.asia/bir-adviser-call
-
-### Can the system produce the BIR DAT files?
-
-Yes. SLSP, SAWT and QAP export as DAT files from your posted entries.
-
-Source: https://technext.asia/bir-adviser-call
-
-### Do you connect us to the BIR's EIS?
-
-No. That connection runs through a BIR-accredited e-invoicing service provider you choose (RMC 110-2026). We prepare your system and invoice data for it.
-
-Source: https://technext.asia/bir-adviser-call
-
-### Is TechNext BIR-accredited?
-
-No partner or software brand is. The BIR registers your business's use of a system, and you file at your RDO.
-
-Source: https://technext.asia/bir-adviser-call
-
-### What does it cost?
-
-It depends on your branches and integrations. You get a written quote before any work, and the meeting has no charge.
-
-Source: https://technext.asia/bir-adviser-call
 
 ### How does our existing software become part of a registered CAS?
 
